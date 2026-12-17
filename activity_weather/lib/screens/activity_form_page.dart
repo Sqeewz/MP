@@ -69,6 +69,15 @@ class _ActivityFormPageState extends State<ActivityFormPage> {
           duration: Duration(seconds: 1),
         ),
       );
+
+      final newActivity = <String, String>{
+        'title': _titleController.text.trim(),
+        'date': DateTime.now().toIso8601String(),
+        'detail': _noteController.text.trim().isEmpty
+            ? _selectedCategory!
+            : '${_selectedCategory!} - ${_noteController.text.trim()}',
+      };
+      Navigator.pop(context, newActivity);
     } catch (e) {
       // 3. ใช้ catch แจ้งข้อผิดพลาด
       if (!mounted) return;

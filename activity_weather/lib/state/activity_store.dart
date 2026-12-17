@@ -37,7 +37,7 @@ class ActivityStore extends ChangeNotifier {
 
   // 2. เพิ่มรายการ (Create)
   void add(Activity activity) {
-    _activities.add(activity);
+    _activities.insert(0, activity);
     notifyListeners();
   }
 

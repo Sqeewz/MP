@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../state/auth_actions.dart';
 import 'activity_list_page.dart';
 import 'profile_page.dart';
+import 'weather_page.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
@@ -241,6 +242,17 @@ class _AuthPageState extends State<AuthPage> {
                       );
                     },
                     child: const Text('ไปหน้ารายการกิจกรรม'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push<void>(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (context) => const WeatherPage(),
+                        ),
+                      );
+                    },
+                    child: const Text('ไปหน้าสภาพอากาศ'),
                   ),
                 ],
               ),
