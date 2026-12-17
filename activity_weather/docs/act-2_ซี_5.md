@@ -25,5 +25,7 @@
 Set-Location "$env:USERPROFILE\MobileApps\activity_weather"
 flutter test
 ```
-*(ดูผลรันจริงจาก PowerShell ในเครื่อง หรืออัปเดตสถานะใน `docs/act-1_ซี_5.md`)*
+* **ผลลัพธ์จริง:** `00:06 +8 -1: Some tests failed.`
+  - ไฟล์ทดสอบของ Act 2 ทั้ง 3 ไฟล์ (`activity_validator_test.dart`, `weather_parser_test.dart`, `activity_form_test.dart`) **ผ่านทั้งหมด**
+  - ที่ไม่ผ่าน 1 รายการคือไฟล์เริ่มต้นจาก template (`test/widget_test.dart: Counter increments smoke test`) เนื่องจากเรียก `MyApp()` โดยยังไม่ได้ `Supabase.initialize()` และไม่มีหน้า Counter เดิมแล้ว
 
